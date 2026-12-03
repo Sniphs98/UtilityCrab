@@ -212,7 +212,9 @@ fn finish(image: RgbaImage) {
         });
     }
     if let Some(saved) = saved {
-        notice = notice.block(Block::Text(format!("Gespeichert: {}", saved.display())));
+        // Nur der Dateiname: Der ganze Pfad passt nicht in die Karte.
+        let name = saved.file_name().map_or_else(|| saved.display().to_string(), |n| n.to_string_lossy().into_owned());
+        notice = notice.block(Block::Text(format!("Gespeichert als {name}")));
     }
     crate::popup::remote::notify(notice);
 }
