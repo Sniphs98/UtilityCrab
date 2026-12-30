@@ -1,5 +1,6 @@
 //! Sprachausgabe mit austauschbaren Providern (Windows, Supertonic, Piper).
 
+mod plaintext;
 mod piper;
 mod supertonic;
 mod system;
@@ -146,7 +147,7 @@ impl Speaker {
     pub fn speak(&mut self, text: &str, settings: &Settings) -> Result<(), String> {
         self.stop();
         let (provider, voice) = resolve(settings)?;
-        let text = apply_pronunciations(text, &settings.pronunciations);
+        let text = apply_pronunciations(&plaintext::strip_markdown(text), &settings.pronunciations);
         let (speed, auto_language) = (settings.speed, settings.auto_language);
 
         let list = MediaPlaybackList::new().map_err(|e| format!("Wiedergabe: {e}"))?;
